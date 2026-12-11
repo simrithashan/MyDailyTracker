@@ -14,6 +14,7 @@ import CheckListScreen from '../screens/CheckListScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import AddToDoListScreen from '../screens/AddToDoListScreen';
 import CustomTabBar from './CustomTabBar';
+import WebviewScreen from '../screens/WebviewScreen';
 
 // ✅ Param list in one place
 export type RootStackParamList = {
@@ -23,6 +24,7 @@ export type RootStackParamList = {
   OPTAuth: undefined;
   AddToDoList: undefined;
   ProfileDetails: undefined;
+  WebviewScreen: undefined
 };
 
 export type MainTabParamList = {
@@ -43,6 +45,8 @@ export type DetailsScreenProps = NativeStackScreenProps<RootStackParamList, 'Det
 export type LoginScreenProps = NativeStackScreenProps<RootStackParamList, 'LoginScreen'>;
 export type OTPAuthScreenProps = NativeStackScreenProps<RootStackParamList, 'OPTAuth'>;
 export type ProfileDetailsScreenProps = NativeStackScreenProps<RootStackParamList, 'ProfileDetails'>;
+
+export type WebviewScreenProps = NativeStackScreenProps<RootStackParamList, 'WebviewScreen'>;
 
 
 // ✅ Optional: generic helper if you want
@@ -80,6 +84,7 @@ export default function AppNavigator() {
   return (
     <Stack.Navigator
       initialRouteName="LoginScreen"
+      // initialRouteName="WebviewScreen"
       screenOptions={{ headerShown: false }}
     >
       <Stack.Screen name="LoginScreen" component={LoginScreen} />
@@ -88,6 +93,8 @@ export default function AppNavigator() {
       <Stack.Screen name="Details" component={DetailsScreen} />
       <Stack.Screen name="AddToDoList" component={AddToDoListScreen} />
       <Stack.Screen name="ProfileDetails" component={ProfileScreen} />
+      <Stack.Screen name="WebviewScreen" component={WebviewScreen} />
+      
     </Stack.Navigator>
   );
 }

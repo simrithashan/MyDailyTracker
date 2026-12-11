@@ -1,5 +1,13 @@
 import React from 'react';
-import { View, Text, Button, StyleSheet, ScrollView } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  StatusBar,
+  SafeAreaView,
+  Platform,
+} from 'react-native';
 import type { HomeScreenProps } from '../navigation/AppNavigator';
 import TaskCard from '../components/TaskCard';
 import ProgressPieChart from '../components/PieChart';
@@ -14,25 +22,40 @@ const progressData = [
 
 export default function HomeScreen({ navigation }: HomeScreenProps) {
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <ProfileComponent />
-      <Calendar />
-      {/* <ProgressPieChart data={progressData} /> */}
-      <Text style={styles.title}>Daily Task</Text>
-      <TaskCard
-        title="Morning Workout"
-        subtitle="Complete 30 min exercise routine"
-        category="Fitness"
+    <SafeAreaView style={styles.safeArea}>
+      <StatusBar
+        translucent
+        backgroundColor="#fff"
+        barStyle="dark-content"
       />
-      <Button
-        title="Go to Details"
-        onPress={() => navigation.navigate('Details', { userId: 42 })}
-      />
-    </ScrollView>
+
+      <View style={styles.mainContainer}>
+        <ScrollView contentContainerStyle={styles.container}>
+          <ProfileComponent />
+          <Calendar />
+          <ProgressPieChart data={progressData} />
+          <Text style={styles.title}>Daily Task</Text>
+          <TaskCard
+            title="Morning Workout"
+            subtitle="Complete 30 min exercise routine"
+            category="Fitness"
+            onPress={() =>
+            navigation.navigate(  'WebviewScreen')
+              // navigation.navigate('Details', { userId: 42 })
+            }
+          />
+        </ScrollView>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#fff',
+    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight || 0 : 0,
+  },
   container: {
     flexGrow: 1,
     padding: 24,
@@ -43,4 +66,8 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#0b1c3b',
   },
+   mainContainer: {
+      flex: 1,
+      backgroundColor: "#fff",
+    },
 });

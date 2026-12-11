@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, Switch } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 
 type TaskCardProps = {
   title: string;
@@ -7,6 +7,7 @@ type TaskCardProps = {
   category: string;
   icon?: string;
   active?: boolean;
+  onPress?: () => void;
 };
 
 export default function TaskCard({
@@ -15,11 +16,19 @@ export default function TaskCard({
   category,
   icon = '💪',
   active = false,
+  onPress,
 }: TaskCardProps) {
   const [isEnabled, setIsEnabled] = useState(active);
 
+  const toggleCheckbox = () => setIsEnabled((prev) => !prev);
+
   return (
-    <View style={styles.wrapper}>
+    <TouchableOpacity
+      style={styles.wrapper}
+      activeOpacity={onPress ? 0.9 : 1}
+      onPress={onPress}
+      disabled={!onPress}
+    >
       <View style={styles.infoSection}>
         <View style={styles.iconWrapper}>
           <Text style={styles.icon}>{icon}</Text>
@@ -34,14 +43,16 @@ export default function TaskCard({
         </View>
       </View>
 
-      <Switch
-        value={isEnabled}
-        onValueChange={setIsEnabled}
-        trackColor={{ false: '#cbced4', true: '#009951' }}
-        thumbColor="#ffffff"
-        ios_backgroundColor="#ffffff"
-      />
-    </View>
+      <TouchableOpacity
+        style={[styles.checkbox, isEnabled && styles.checkboxChecked]}
+        onPress={toggleCheckbox}
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: isEnabled }}
+        activeOpacity={0.8}
+      >
+        {isEnabled && <Text style={styles.checkboxTick}>✓</Text>}
+      </TouchableOpacity>
+    </TouchableOpacity>
   );
 }
 
@@ -102,5 +113,23 @@ const styles = StyleSheet.create({
   tagText: {
     color: '#1d5ef5',
     fontWeight: '600',
+  },
+  checkbox: {
+    width: 28,
+    height: 28,
+    borderRadius: 8,
+    borderWidth: 2,
+    borderColor: '#cbced4',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  checkboxChecked: {
+    backgroundColor: '#009951',
+    borderColor: '#009951',
+  },
+  checkboxTick: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '700',
   },
 });

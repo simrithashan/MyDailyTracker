@@ -2,12 +2,18 @@ import React from 'react';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { View, TouchableOpacity, Text, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Home,ClipboardCheck , ChartNoAxesCombinedIcon,User,Plus} from 'lucide-react-native';
 
-const TAB_ICONS: Record<string, string> = {
-  Home: '🏠',
-  Statics: '❤',
-  Tasks: '✓',
-  Profile: '👤',
+type IconValue = string | React.ComponentType<{ color: string; size?: number; strokeWidth?: number }>;
+
+const ICON_DEFAULT_COLOR = '#6c7891';
+const ICON_ACTIVE_COLOR = '#fe2f74';
+
+const TAB_ICONS: Record<string, IconValue> = {
+  Home: Home,
+  Statics:  ChartNoAxesCombinedIcon,
+  Tasks: ClipboardCheck,
+  Profile: User,
 };
 
 const TAB_ORDER = ['Home', 'Tasks', 'Add', 'Statics', 'Profile'];
@@ -56,6 +62,7 @@ export default function CustomTabBar({
 
           const isFocused = state.index === index;
           const icon = TAB_ICONS[route.name] ?? '•';
+          const iconColor = isFocused ? ICON_ACTIVE_COLOR : ICON_DEFAULT_COLOR;
 
           return (
             <React.Fragment key={route.key}>
@@ -68,7 +75,14 @@ export default function CustomTabBar({
                 onLongPress={() => handleLongPress(route.key)}
                 style={styles.tabButton}
               >
-                <Text style={[styles.icon, isFocused && styles.iconActive]}>{icon}</Text>
+                {
+                  
+                  React.createElement(icon, {
+                    color: iconColor,
+                    size: 26,
+                    strokeWidth: 2.4,
+                  })
+                }
               </TouchableOpacity>
               {orderIndex === 1 && <View style={styles.centerGap} />}
             </React.Fragment>
@@ -87,7 +101,7 @@ export default function CustomTabBar({
           style={styles.centerButtonWrapper}
         >
           <View style={[styles.centerButton, addIsFocused && styles.centerButtonActive]}>
-            <Text style={styles.centerIcon}>×</Text>
+            <Plus color="#6c7891" size={48} />
           </View>
         </TouchableOpacity>
       )}
@@ -119,12 +133,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  icon: {
+  iconText: {
     fontSize: 24,
-    color: '#6c7891',
-  },
-  iconActive: {
-    color: '#fe2f74',
   },
   centerGap: {
     width: 72,
@@ -140,12 +150,12 @@ const styles = StyleSheet.create({
     elevation: 12,
   },
   centerButton: {
-    width: 68,
-    height: 68,
+    width: 58,
+    height: 58,
     borderRadius: 34,
-    backgroundColor: '#fe2f74',
+    backgroundColor: '#fff',
     borderWidth: 6,
-    borderColor: '#0c1f3f',
+    borderColor: '#6c7891',
     alignItems: 'center',
     justifyContent: 'center',
   },
